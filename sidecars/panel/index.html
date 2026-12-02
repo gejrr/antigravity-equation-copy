@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equation Copy</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/preload.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="title-group">
+        <span class="logo-badge" aria-hidden="true">Σ</span>
+        <div>
+          <div class="title-row">
+            <h1>Equation Copy</h1>
+            <span class="version-pill">__PLUGIN_VERSION__</span>
+          </div>
+          <p class="subtitle">Antigravity 公式剪贴板格式与 Word 适配设置</p>
+        </div>
+      </div>
+      <label class="switch-row" title="总开关：启用或停用公式复制增强">
+        <input type="checkbox" id="toggle-enabled" checked>
+        <span class="switch-track"></span>
+        <span class="switch-text" id="enabled-label">已启用</span>
+      </label>
+    </header>
+
+    <section class="alert-card" id="error-banner" hidden>
+      <div class="alert-text">
+        <div class="alert-title" id="error-title">公式拦截暂未连接</div>
+        <div class="alert-detail" id="error-detail"></div>
+      </div>
+      <button type="button" class="btn-secondary" id="reinject-btn">重试</button>
+    </section>
+
+    <section class="panel-section">
+      <h2 class="section-title">复制输出格式（Ctrl+C 与悬停按钮同步生效）</h2>
+      <div class="mode-grid" role="radiogroup" aria-label="复制输出格式">
+        <label class="mode-card" data-mode-card="mathml">
+          <input type="radio" name="copy-mode" value="mathml">
+          <div class="mode-head">
+            <span class="mode-name">Word 原生公式（MathML）</span>
+            <span class="mode-badge">推荐</span>
+          </div>
+          <p class="mode-desc">复制单条公式时写入纯净 MathML，粘进 Word 正文直接变原生可编辑公式（整段图文混选时纯文本保留 LaTeX 兜底）。</p>
+          <code class="mode-sample">&lt;math xmlns="..."&gt;&lt;mover&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;mo&gt;^&lt;/mo&gt;&lt;/mover&gt;(t)&lt;/math&gt;</code>
+        </label>
+
+        <label class="mode-card" data-mode-card="latex">
+          <input type="radio" name="copy-mode" value="latex">
+          <div class="mode-head">
+            <span class="mode-name">纯 LaTeX 源码</span>
+            <span class="mode-badge muted">无定界符</span>
+          </div>
+          <p class="mode-desc">剥除 KaTeX 重复三遍的视觉层与 $ 符号，仅输出纯 LaTeX 代码，适合直接贴进 Word「LaTeX」公式框或论文 .tex。</p>
+          <code class="mode-sample">\hat{\mathbf{u}}(t)</code>
+        </label>
+
+        <label class="mode-card" data-mode-card="wrapped">
+          <input type="radio" name="copy-mode" value="wrapped">
+          <div class="mode-head">
+            <span class="mode-name">$ / $$ 包裹 LaTeX</span>
+            <span class="mode-badge muted">Markdown / MathType</span>
+          </div>
+          <p class="mode-desc">行内公式自动包 $...$，独立公式块自动包 $$...$$，适合 Markdown 笔记或粘贴后按 MathType「Toggle TeX」一键转换。</p>
+          <code class="mode-sample">$\hat{\mathbf{u}}(t)$  /  $$\Delta T(t) \approx ...$$</code>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel-section options-card">
+      <h2 class="section-title">交互与兼容选项</h2>
+
+      <div class="option-row">
+        <div>
+          <div class="option-title">公式悬停一键复制按钮</div>
+          <div class="option-desc">鼠标移到公式上时显示极简悬浮按钮（按住 Alt 点击可临时在 MathML 与 $$ LaTeX 间切换）。</div>
+        </div>
+        <label class="switch-row">
+          <input type="checkbox" id="toggle-hover" checked>
+          <span class="switch-track"></span>
+        </label>
+      </div>
+
+      <div class="option-row" id="fallback-row">
+        <div>
+          <div class="option-title">图文混选时的纯文本兜底格式</div>
+          <div class="option-desc">在 MathML 模式下整段图文混选复制，或粘贴到纯文本编辑器时使用的公式格式。</div>
+        </div>
+        <select id="select-fallback" class="select-input">
+          <option value="wrapped">$...$ / $$...$$ 包裹</option>
+          <option value="latex">纯 LaTeX 源码</option>
+        </select>
+      </div>
+    </section>
+
+    <footer class="footer-note" id="save-status">配置实时保存并同步生效。</footer>
+  </main>
+</body>
+</html>

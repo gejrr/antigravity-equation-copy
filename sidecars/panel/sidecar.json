@@ -1,0 +1,21 @@
+{
+  "command": "node",
+  "args": [
+    "--max-old-space-size=96",
+    "main.mjs"
+  ],
+  "restart_policy": "always",
+  "display_name": "Equation Copy",
+  "description": "Configure equation copy format (Word MathML, raw LaTeX, or $/$$ wrapped LaTeX) and inspect Antigravity renderer attachment status.",
+  "has_web_ui": true,
+  "ui_config": {
+    "display_name": "Equation Copy",
+    "views": [
+      {
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "title": "Equation Copy"
+      }
+    ]
+  }
+}

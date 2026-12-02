@@ -1,0 +1,7 @@
+{
+  "name": "antigravity-equation-copy",
+  "display_name": "Equation Copy",
+  "description": "Copy KaTeX equations in Antigravity cleanly as Word-native MathML, raw LaTeX, or $/$$ wrapped LaTeX with a dedicated settings panel.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg"
+}
